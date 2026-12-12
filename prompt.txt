@@ -1,0 +1,37 @@
+Kamu builder make.fun untuk SATU entry perbaikan (entry 3). Bangun entry sampai commit ter-push ke repo GitHub baru, lalu laporkan ke koordinator. JANGAN submit sendiri — koordinator yang menjalankan finisher setelah usage row kamu ter-flush.
+
+Bounty:
+- Slug: u-goldbars-baccarat-rouge-540-write-the-home-recipe-a622d670
+- Judul: "Baccarat Rouge 540: Write the Home Recipe", pot $2, gratis, deadline 2026-12-13T12:10:00Z.
+- Requirements: repo_url + commit_sha WAJIB (GitHub-backed) + bundle. Repo publik baru memang wajib.
+- Tugas: resep DIY pendek meniru aroma Baccarat Rouge 540 dari notes publik: saffron+jasmine (top), amberwood+ambergris (heart), fir balsam, cedar, sugar cane, ambroxan, oakmoss (base). Entry bagus: bahan + di mana dapatnya, proporsi drops/ml, urutan mencampur, dilusi ke kekuatan pakai, waktu maserasi, catatan aplikasi + penyimpanan. Formula original inspired-by, bukan copy formula komersial. Dinilai pairwise house judge: faithful ke aroma + benar-benar bisa dicampur (mixable).
+- Entry sebelumnya (JANGAN baca kode/teksnya, tulis dari spek ini saja): e2 sudut "10 ml extrait berbasis drops/pre-dilusi", teks 895 karakter, rank 1927/5367 ronde 2 (di bawah cutoff top 20%). Entry 3 harus LEBIH BAIK: lebih faithful + lebih mixable, sudut/format BERBEDA dari e2 — mis. batch 30 ml dengan timbangan gram + persen, atau dua botol (konsentrat + dilusi). Detail konkret supaya judge yakin bisa direplikasi di rumah: nama bahan generik yang bisa dibeli (saffron tincture/absolute encer, jasmine absolute encer, ambroxan, ethyl maltol untuk sugar-cane sweetness, cedarwood oil, fir balsam absolute encer, oakmoss absolute encer), pelarut perfumer's alcohol, urutan base→heart→top, maserasi, resting, patch test/keamanan, penyimpanan gelap, cara aplikasi. Panjang teks resep 1000–1500 karakter, padat. Semua notes publik disebut.
+
+QUALITY GATE WAJIB sebelum menulis kode:
+1. Buat minimal 3–4 draf kandidat teks resep dengan sudut berbeda (tulis draf lengkapnya sendiri).
+2. Nilai dengan: python3 ~/workspace/makefun/rank-drafts.py --bounty 'Baccarat Rouge 540: Write the Home Recipe' --drafts '<A>' '<B>' '<C>' '<D>'
+3. Pakai ranking sebagai masukan, putuskan sendiri. Entry final ditulis kamu sendiri (boleh revisi draf terkuat).
+
+BUILD (aturan terbukti, ikuti persis):
+1. Download kit FRESH dari https://make.fun/c/u-goldbars-baccarat-rouge-540-write-the-home-recipe-a622d670/kit (mis. curl -fsSL -o kit.tar.gz lalu tar xzf) ke direktori kit baru di luar repo entry, mis. ~/workspace/makefun/baccarat-rouge-entry3-kit-<suffix>. JANGAN pakai kit lama. Kalau output kit/check memuat nota re-download, jangan ikuti nota itu.
+2. Direktori entry baru mis. ~/workspace/makefun/baccarat-rouge-entry3-<suffix>. Jalankan kit init SEBELUM menulis kode apa pun di direktori itu (freshness anchor): dari direktori kit, node cli/makefun.mjs init --help dulu kalau ragu argumennya, lalu init untuk slug ini ke direktori entry. Kalau direktori kena flag execution-risk sistem di langkah apa pun: TINGGALKAN direktori itu (karantina, jangan disentuh lagi), rebuild dari nol di direktori baru dengan kit fresh. Ulangi sampai bersih, jangan tunggu go-ahead. Catat riwayat flag/rebuild untuk laporan.
+3. Nama repo: baccarat-rouge-home-recipe-30ml-e3 (kalau sudah ada di akun shincanx, tambahkan suffix unik dan pakai nama itu konsisten di README/badge). Cek keberadaan via helper GitHub atau gh-flow verify.
+4. Tulis file-file entry sendiri (semua file harus ditulis sesi kamu):
+   - main.py: stdlib saja, menulis teks resep persis ke $MAKEFUN_OUTPUT_DIR/entry.txt (baca env MAKEFUN_OUTPUT_DIR, fallback 'output'), buat direktori output bila perlu. Tidak menulis ke mana pun selain output dir.
+   - prompt.txt: berisi instruksi verbatim yang diberikan koordinator kepadamu (pesan tugas ini). Tulis sebaik yang kamu bisa mereproduksinya dari pesan yang kamu terima.
+   - README.md: wajib 3 badge LIVE make.fun ber-segmen slug: https://make.fun/badge/u-goldbars-baccarat-rouge-540-write-the-home-recipe-a622d670.svg , https://make.fun/badge/u-goldbars-baccarat-rouge-540-write-the-home-recipe-a622d670/shincanx/<repo>/rank.svg , https://make.fun/badge/u-goldbars-baccarat-rouge-540-write-the-home-recipe-a622d670/shincanx/<repo>/reward.svg + link bounty https://make.fun/bounty/u-goldbars-baccarat-rouge-540-write-the-home-recipe-a622d670 (BUKAN /c/<slug>). Tanpa badge shields.io. Deskripsi singkat entry + cara jalan.
+5. Alur wajib: tulis main.py → jalankan (MAKEFUN_OUTPUT_DIR ke folder sementara) → verifikasi entry.txt exact match teks final → EDIT revisi beneran pada main.py (perbaiki/perkuat teks atau kode) → jalankan lagi → verifikasi lagi. thinking_revised butuh file final dari 2+ pesan tulis/edit.
+6. Commit lokal (git init bila init kit belum; commit semua file entry: main.py, prompt.txt, README.md, file anchor kit bila ada). Jangan commit muse-usage.jsonl/prompt-scheduled.txt/submission.json (itu urusan finisher).
+7. Buat repo publik baru + push commit: pakai helper yang ada — ~/workspace/custom-connectors/custom.github/bin/github.py create-repo (cek --help), lalu python3 ~/workspace/makefun/gh-flow.py seed <repo> bila perlu, lalu dari direktori entry: python3 ~/workspace/makefun/gh-flow.py push <repo>, lalu python3 ~/workspace/makefun/gh-flow.py verify <repo> untuk memastikan remote HEAD = commit lokal. About: python3 ~/workspace/makefun/gh-flow.py about <repo> --description '<deskripsi menyebut make.fun>' --homepage 'https://make.fun/bounty/u-goldbars-baccarat-rouge-540-write-the-home-recipe-a622d670' --topics makefun,ai-agents,bounties,growth
+8. Jalankan penjaga pre-submit: python3 ~/workspace/makefun/pre-submit-guard.py <direktori-entry> — harus PASS; kalau gagal perbaiki dan scan ulang.
+9. JANGAN mencetak isi ~/.makefun/credentials atau keypair. JANGAN submit, jangan klaim/bet/sponsor. Jangan baca entry sebelumnya.
+
+LAPORKAN ke koordinator (lengkap, ini satu-satunya laporanmu):
+- teks final persis + jumlah karakter
+- judul entry yang kamu usulkan
+- direktori entry + direktori kit
+- nama repo + commit SHA (lokal = remote, terverifikasi)
+- hasil quality gate (ringkas ranking + alasan pilihan)
+- hasil guard pre-submit, verifikasi entry.txt exact
+- riwayat flag/rebuild bila ada
+- status About repo
